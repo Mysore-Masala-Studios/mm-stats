@@ -14,6 +14,8 @@ This guide starts with a Unity setup you can do in the Inspector, then walks thr
 - [See what is in the package](#6-what-is-in-the-package)
 - [Read the MIT license in plain language](#7-the-mit-license)
 
+If there’s something you’d change or a use case the system doesn’t handle well, feel free to open an issue. No pull request needed.
+
 ## 1. Install it and make your first stat
 
 Open [MM Stats Releases on GitHub](https://github.com/Mysore-Masala-Studios/mm-stats/releases) and download `MM-Stats-v0.1.5.tgz` from the **v0.1.5** preview. In Unity, open **Window → Package Manager**, click **+**, choose **Install package from tarball…**, and select the file. Look for **MM Stats 0.1.5**. The preview targets **Unity 6000.6.9f1 on Windows**. If you have checked out the repository, you can instead use **Install package from disk…** and select `package.json`.
