@@ -1,0 +1,74 @@
+name: Publish the MM Stats v0.1.5 replacement
+
+on:
+  schedule:
+    # December 20 at 10:00 IST, with two retries if GitHub delays the run.
+    - cron: '30,40,55 4 20 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-mm-stats-v0-1-5
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Mysore-Masala-Studios/mm-stats' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_ID: '478671184'
+      ASSET_ID: '866697564'
+      SOURCE_COMMIT: b87f78f410d8f9873cdf992bb90a8996205404dc
+      PACKAGE_DIGEST: sha256:20bf3bec0dbaddb3433459164571375256e8ae03312085128b5df8c2ea3b13b4
+      PUBLISH_AFTER: '2026-12-20T04:30:00Z'
+      PUBLISH_BEFORE: '2026-12-20T18:30:00Z'
+    steps:
+      - name: Verify and publish the replacement
+        shell: bash
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
+             (( now < $(date -u -d "$PUBLISH_AFTER" +%s) || now >= $(date -u -d "$PUBLISH_BEFORE" +%s) )); then
+            echo 'Outside the approved release window.'
+            exit 0
+          fi
+
+          api="repos/$GITHUB_REPOSITORY"
+          tag_commit=$(gh api "$api/git/ref/tags/v0.1.5" --jq '.object.sha')
+          [[ "$tag_commit" == "$SOURCE_COMMIT" ]]
+
+          release=$(gh api "$api/releases/$RELEASE_ID")
+          jq -e --arg id "$ASSET_ID" --arg digest "$PACKAGE_DIGEST" '
+            .tag_name == "v0.1.5" and .prerelease == true and (
+              [.assets[] | select(
+                (.id | tostring) == $id and .name == "MM-Stats-v0.1.5.tgz" and
+                .state == "uploaded" and .digest == $digest
+              )] | length == 1
+            )
+          ' <<< "$release" > /dev/null
+
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            jq -e '.draft == true' <<< "$release" > /dev/null
+            echo 'Verified the replacement draft, original tag and exact archive.'
+            exit 0
+          fi
+
+          if jq -e '.draft == false' <<< "$release" > /dev/null; then
+            echo 'The replacement is already public.'
+            exit 0
+          fi
+
+          existing=$(gh api --paginate "$api/releases?per_page=100" --jq \
+            '.[] | select(.tag_name == "v0.1.5" and .draft == false) | .id')
+          if [[ -n "$existing" ]]; then
+            echo 'A different v0.1.5 release is still public. The replacement was held.'
+            exit 1
+          fi
+
+          gh api --method PATCH "$api/releases/$RELEASE_ID" --field draft=false |
+            jq -e '.draft == false and .prerelease == true and .tag_name == "v0.1.5"'
