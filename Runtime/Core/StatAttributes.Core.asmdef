@@ -1,0 +1,5 @@
+{
+  "name": "StatAttributes.Core",
+  "rootNamespace": "StatAttributes",
+  "noEngineReferences": true
+}

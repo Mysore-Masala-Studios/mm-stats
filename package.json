@@ -1,0 +1,12 @@
+{
+  "name": "com.statattributes.system",
+  "version": "0.1.5",
+  "displayName": "MM Stats",
+  "description": "Compose custom stats and resource pools from reusable sources, and resolve dice-based ranges.",
+  "author": {
+    "name": "Mysore Masala Studios"
+  },
+  "unity": "6000.6",
+  "unityRelease": "9f1",
+  "license": "MIT"
+}

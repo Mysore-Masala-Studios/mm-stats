@@ -1,0 +1,5 @@
+{
+  "name": "StatAttributes.Unity",
+  "rootNamespace": "StatAttributes.Unity",
+  "references": ["StatAttributes.Core"]
+}
