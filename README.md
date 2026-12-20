@@ -13,6 +13,7 @@ This guide starts with a Unity setup you can do in the Inspector, then walks thr
 - [Follow the Unity scripts and events](#5-how-unity-connects-to-the-core)
 - [See what is in the package](#6-what-is-in-the-package)
 - [Read the MIT license in plain language](#7-the-mit-license)
+- [Credits](#8-credits)
 
 If there’s something you’d change or a use case the system doesn’t handle well, feel free to open an issue. No pull request needed.
 
@@ -878,3 +879,8 @@ LazySakana built MM Stats in India through Mysore Masala Studios, an independent
 - **What the authors promise.** The license supplies the software “as is,” without warranties, and includes its limits on the authors' and copyright holders' liability.
 
 Read the [actual license text](LICENSE) for the complete terms.
+
+## 8. Credits
+
+- **Developer** · [LazySakana](https://github.com/SakanaLazy) of [Mysore Masala Studios](https://github.com/Mysore-Masala-Studios)
+- **Collaborator** · [@pavankthere](https://github.com/pavankthere)
